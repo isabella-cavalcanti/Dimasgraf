@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Dimasgraf Gráfica</title>
+<meta name="claude:search" content="Site da gráfica Dimasgraf, em Osasco. O visitante escolhe produtos impressos em uma vitrine ilustrada, monta uma lista de orçamento e envia pelo WhatsApp. O logo em 3D imprime as folhas e abre um leque de cores ao arrastar. Há uma fachada com antes e depois e uma aba separada para estudantes, com encadernação, banner acadêmico e kit. Fundo preto, fotos de estúdio e blocos em ciano, magenta e amarelo. Site de gráfica, catálogo de impressos, pedido de orçamento.">
+<meta name="description" content="Gráfica em Osasco: cartões de visita, panfletos, banners, adesivos, embalagens, brindes, fachadas e criação de arte. Peça seu orçamento pelo WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Days+One&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+/* Cores tiradas do logo: ciano, magenta, amarelo, preto e prata */
+:root{--c:#12a5f0;--m:#e0086a;--y:#fdd017;--k:#0c0c0e;--k2:#1a1b1f;--s:#d5d7db;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--k);color:var(--w);color-scheme:dark;font:500 16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Days One",Montserrat,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,4.5vw,52px)}h2{font-size:clamp(27px,3.4vw,42px)}h3{font-size:18px;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit}img,svg{max-width:100%;display:block}
+.band{padding:clamp(48px,7vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid transparent;border-radius:8px;font:700 16px/1.2 Montserrat,Arial,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:var(--w);color:var(--k)}
+.btn:hover{background:var(--y)}.line{background:none;color:inherit;border-color:currentColor}.line:hover{background:var(--w);color:var(--k)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.cor-c{background:var(--c);color:var(--k)}.cor-m{background:var(--m);color:#fff}.cor-y{background:var(--y);color:var(--k)}.cor-s{background:var(--s);color:var(--k)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.add{min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15.5px Montserrat,Arial,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;text-align:left}.add:hover{color:var(--m)}.duo{display:flex;flex-wrap:wrap;gap:0 18px}
+.foto{display:block;width:100%;height:auto;border-radius:12px}
+/* folhas: cada seção desliza por cima da anterior, como papel empilhado */
+.pilha>section{position:sticky;top:var(--t,0px);border-radius:26px 26px 0 0;box-shadow:0 -14px 40px #0005}.anc{display:block}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.sobe{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes sobe{from{transform:translateY(48px) rotate(var(--g,3deg)) scale(.92)}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:26px;padding:12px max(5vw,16px,calc((100vw - 1240px)/2));background:var(--k)}
+.top img{width:172px;height:auto}.top nav{display:flex;gap:24px;margin-left:auto}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.top nav .aba{padding:9px 15px;border-radius:8px;background:var(--k2)}.top nav .aba::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;background:var(--y)}body.est .top nav .aba{background:var(--y);color:var(--k)}body.est .top nav .aba::before{background:var(--k)}
+@media(max-width:480px){.estu.item{padding:16px}.estu.item b{font-size:18px}.top nav .aba{padding:9px 10px;font-size:14px;white-space:nowrap}.top nav .aba::before{display:none}}
+[hidden]{display:none!important}
+.top .btn{min-height:44px;padding:8px 18px;font-size:15px}
+@media(max-width:1120px){.top nav a:not(.aba){display:none}.top nav{gap:0}.top{gap:12px}.top .btn{margin-left:auto}.top img{width:140px}}
+@media(max-width:1120px){.top .btn{margin-left:0}}@media(max-width:480px){.top{gap:8px}.top>a:first-child{flex:0 1 108px}.top .btn{padding:8px 11px;font-size:14px;white-space:nowrap;flex:none}}
+@media(max-width:380px){.top nav{flex:none}.top nav .aba{padding:9px 7px;font-size:13px}.top .btn{padding:8px;font-size:13px}.top>a:first-child{flex:1 1 80px}.top img{max-width:100px}}
+</style>
+<header class="top" id="topo">
+  <a href="#topo" aria-label="Dimasgraf, início"><img class="marca" src="logo.webp" width="1000" height="220" alt="Dimasgraf"></a>
+  <nav aria-label="Principal"><a href="#produtos">Produtos</a><a href="#fachada">Fachadas</a><a href="#negocios">Negócios</a><a href="#arte">Criação de arte</a><a href="#arquivo">Arquivo</a><a href="#contato">Contato</a><a class="aba" href="#estudantes">Estudantes</a></nav>
+  <a class="btn" href="#orcamento">Orçamento<span id="conta"></span></a>
+</header>
+
+<style>
+.hero{padding-block:clamp(28px,4vw,52px) 0;background:var(--k);overflow:hidden}
+.hero .tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:18px clamp(10px,2vw,30px);align-items:center;position:relative;z-index:1}
+.hero h1{margin-bottom:20px}
+.gira{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(closest-side,#2b2f38,#0000)}.gira:active{cursor:grabbing}
+.gira canvas{width:100%;aspect-ratio:1000/640;display:block}
+.dica{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:2px}
+.hero .dica span{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:#dcdde1}.dica .chips{margin:0}
+.hero p{margin:0 0 20px;font-size:17px;color:#dcdde1;max-width:46ch}.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:clamp(24px,4vw,56px) calc(-1*max(5vw,16px,(100vw - 1240px)/2)) 0}
+.hero img{width:100%;height:auto;transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 16% 88%,#0000);mask:linear-gradient(#0000,#000 16% 88%,#0000)}
+@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){.hero img{animation:chega linear both;animation-timeline:scroll();animation-range:0 1300px}}}
+@keyframes chega{to{transform:scale(1.12)}}
+@media(max-width:680px){.hero .tx{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.hero figure{margin-top:20px}.hero img{aspect-ratio:1.25;object-fit:cover;object-position:46% 50%}}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.cats a{display:block;padding:24px clamp(14px,1.8vw,28px) 26px;text-decoration:none;transition:padding .2s}.cats a:hover{padding-bottom:36px}
+.cats h3{font-size:clamp(16px,1.45vw,20px)}.cats p{font-size:14.5px;font-weight:600;margin-top:6px}
+@media(max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cats .ult{grid-column:1/-1}.cats a,.cats a:hover{padding:18px 16px}}
+</style>
+<main>
+<div id="aba-ini">
+<section class="band hero">
+  <div class="tx">
+    <div><h1>Do cartão de visita à fachada, a gente imprime tudo.</h1>
+    <p>Papelaria, banners, adesivos, embalagens, brindes e fachadas. Gráfica em Osasco, com criação de arte e atendimento pelo WhatsApp.</p>
+    <div class="acts"><a class="btn" href="#produtos">Escolher produtos</a><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/5511997112838?text=Ol%C3%A1%2C%20Dimasgraf!%20Gostaria%20de%20um%20or%C3%A7amento.">Chamar no WhatsApp</a></div></div>
+    <div id="dourado"><div class="gira" id="gira" tabindex="0" role="slider" aria-label="Abrir o leque de cores" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="peca" width="1000" height="640"></canvas></div>
+    <div class="dica"><span><svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 2 9l6 6M26 3l6 6-6 6M3 9h28"/></svg>Arraste para abrir as cores</span>
+</div></div>
+  </div>
+  <figure><img src="img/hero.webp" width="2000" height="1000" alt="Banner, sacola, folder, calendário, caixa, caderno, cartões e adesivos com a marca Dimasgraf"></figure>
+</section>
+<nav class="cats" aria-label="Categorias">
+  <a class="cor-c" href="#produtos" data-cat="pap"><h3>Papelaria</h3><p>Cartões, pastas, blocos e cadernos</p></a>
+  <a class="cor-m" href="#produtos" data-cat="div"><h3>Divulgação</h3><p>Fachadas, banners, panfletos e cardápios</p></a>
+  <a class="cor-y" href="#produtos" data-cat="ade"><h3>Adesivos e embalagens</h3><p>Rótulos, tags, sacolas e caixas</p></a>
+  <a class="cor-s" href="#produtos" data-cat="bri"><h3>Brindes e festas</h3><p>Canetas, convites e calendários</p></a>
+  <a class="ult" style="background:#fff;color:var(--k)" href="#estudantes"><h3>Estudantes</h3><p>Trabalhos, eventos e formatura</p></a>
+</nav>
+
+<style>
+.cab{display:grid;gap:12px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{min-height:44px;padding:8px 18px;border:2px solid #55575e;border-radius:8px;background:none;color:#fff;font:600 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.chips button:hover{border-color:#fff}.chips [aria-pressed=true]{background:#fff;border-color:#fff;color:var(--k)}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+@media(max-width:900px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+.item{display:flex;flex-direction:column}
+.ver{display:block;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;flex:1;width:100%}
+.ver i{display:block;overflow:hidden;border-radius:12px;aspect-ratio:1.2;background:var(--k2);position:relative}.ver img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .5s}.ver:hover img{transform:scale(1.07)}
+.ver i::after{content:"360°";position:absolute;right:10px;top:10px;padding:3px 9px;border-radius:6px;background:var(--k);color:#fff;font:700 13px/1.4 Montserrat,Arial,sans-serif}
+.ver b{display:block;font-weight:700;margin-top:11px;line-height:1.25}.ver span{display:block;font-size:14px;font-weight:600;color:#b9bbc2;margin-top:3px}.ver:hover span{text-decoration:underline;text-underline-offset:4px}
+.estu{justify-content:flex-end;gap:10px;padding:22px;border-radius:12px;background:var(--y);color:var(--k);text-decoration:none;min-height:220px}.estu b{font:400 24px/1.1 "Days One",sans-serif}.estu span{font-weight:600;font-size:15px}.estu u{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.mais{min-height:44px;margin-top:10px;border:2px solid #55575e;border-radius:8px;background:none;color:#fff;font:700 15px Montserrat,Arial,sans-serif;cursor:pointer}.mais:hover{border-color:#fff}.mais[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--k)}
+.nota{margin-top:30px;color:#dcdde1}
+</style>
+<section class="band" id="produtos">
+  <div class="cab"><h2>O que você precisa imprimir?</h2><p>Toque em um produto para girar em 360°, ver frente e verso e conhecer papéis, usos e vantagens.</p></div>
+  <div class="chips" id="chips"></div>
+  <div class="grade" id="grade"></div>
+  <p class="nota">Não achou? A lista não acaba aqui. <a href="#orcamento">Descreva o que você precisa</a> e a gente responde.</p>
+</section>
+
+<div class="pilha" id="pilha">
+<style>
+.fac{background:#17181c}.comp{position:relative;overflow:hidden;border-radius:14px;--x:50%;margin-top:30px}
+.comp img{width:100%;height:auto}.comp img+img{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--x))}
+.comp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.comp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}.comp i svg{position:absolute;left:50%;top:50%;translate:-50% -50%;width:54px;max-width:none;height:54px;border-radius:50%;background:#fff}
+.comp:has(:focus-visible){outline:3px solid var(--y);outline-offset:3px}
+.comp b{position:absolute;bottom:14px;padding:7px 14px;border-radius:7px;background:var(--k);pointer-events:none}.comp b:nth-of-type(1){left:14px}.comp b:nth-of-type(2){right:14px;background:var(--y);color:var(--k)}
+.usos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:20px 34px;align-items:center;margin-top:28px}.usos p{font-size:15.5px;margin-top:5px;color:#dcdde1}
+@media(max-width:960px){.usos{grid-template-columns:minmax(0,1fr)}.usos .btn{justify-self:start}}
+</style>
+<span class="anc" id="fachada"></span>
+<section class="band fac">
+  <h2>Sua loja vista do outro lado da rua</h2><p style="margin-top:12px">Arraste para ver a mesma loja antes e depois da fachada adesivada.</p>
+  <div class="comp" id="comp"><img src="img/antes.webp" width="1440" height="900" alt="Loja com parede lisa, sem identificação"><img src="img/depois.webp" width="1440" height="900" alt="A mesma loja com letreiro, vitrine e porta adesivados"><i><svg viewBox="0 0 54 54" fill="none" stroke="#0c0c0e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 18l-9 9 9 9M33 18l9 9-9 9"/></svg></i><b>Antes</b><b>Depois</b><input type="range" id="compara" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada"></div>
+  <div class="usos"><div><h3>Letreiro</h3><p>Nome e ramo da loja, grandes o bastante para ler de longe.</p></div><div><h3>Vitrine</h3><p>Promoção, desenho ou faixa no vidro, sem esconder a loja.</p></div><div><h3>Porta</h3><p>Horário, telefone e redes sociais na altura dos olhos.</p></div><button type="button" class="btn" data-ver="fachada">Ver a fachada em 3D</button></div>
+  <p style="margin-top:24px;font-weight:600">Para o orçamento, mande uma foto de frente com as medidas de largura e altura.</p>
+</section>
+
+<style>
+.neg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.neg div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-top:2px solid var(--k);padding-top:18px}
+.neg p{font-size:15.5px;flex:1}.neg button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15.5px Montserrat,Arial,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;text-align:left}
+.neg button:hover{color:var(--m)}
+@media(max-width:860px){.neg{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}}@media(max-width:520px){.neg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<span class="anc" id="negocios"></span>
+<section class="band" style="background:#fff;color:var(--k)">
+  <div class="cab"><h2>Comece pelo seu tipo de negócio</h2><p>Escolha o seu e adicione de uma vez o que costuma ser mais usado.</p></div>
+  <div class="neg" id="neg"></div>
+</section>
+
+<style>
+.volta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.volta p{margin:16px 0 24px;font-weight:600}.volta .btn{background:var(--k);color:#fff}.volta .btn:hover{background:#fff;color:var(--k)}
+.revel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.revel img{width:125%;max-width:none;height:auto;border:8px solid #fff;border-radius:6px;box-shadow:0 14px 30px #0004;transition:rotate .3s,translate .3s}
+.revel img:nth-child(1){rotate:-7deg}.revel img:nth-child(2){rotate:4deg;translate:-8% 14%}.revel img:nth-child(3){rotate:-3deg;translate:-18% -6%}.revel:hover img{rotate:0deg}
+@media(max-width:760px){.volta{grid-template-columns:minmax(0,1fr)}.revel{padding-block:14px 30px}}
+.arte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.arte p{margin:16px 0 26px;font-size:17px;font-weight:600}
+@media(max-width:760px){.arte{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band volta cor-y">
+  <div><h2>Volta às aulas e calendário 2027</h2><p>Cadernos com a sua capa, etiquetas com o nome da criança e calendários com a marca da empresa.</p><button class="btn" type="button" data-kit="caderno,adesivo,calendario">Adicionar os três à lista</button></div>
+  <div class="revel"><img src="img/caderno.webp" width="720" height="600" alt="Caderno personalizado com wire-o"><img src="img/calendario.webp" width="720" height="600" alt="Calendário de mesa de janeiro de 2027"><img src="img/adesivo.webp" width="720" height="600" alt="Adesivos redondos"></div>
+</section>
+
+<span class="anc" id="arte"></span>
+<section class="band arte cor-m">
+  <div><h2>Não tem a arte? A gente cria.</h2><p>Mande um rascunho, uma foto ou só a ideia. A arte é montada para o seu produto e você confere antes de imprimir.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5511997112838?text=Ol%C3%A1%2C%20Dimasgraf!%20Preciso%20de%20ajuda%20para%20criar%20uma%20arte.">Falar sobre a minha arte</a></div>
+  <img class="foto sobe" src="img/arte.webp" width="1080" height="840" alt="Rascunho a lápis de um cartão ao lado do cartão já impresso">
+</section>
+
+<style>
+.arq{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.arq svg{width:100%}.arq dl{margin:24px 0 0;display:grid;gap:16px}.arq dt{font:400 18px/1.2 "Days One",sans-serif}.arq dd{margin:4px 0 0;font-weight:600}
+@media(max-width:780px){.arq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<span class="anc" id="arquivo"></span>
+<section class="band arq cor-c">
+  <svg viewBox="0 0 560 380" role="img" aria-label="Cartão com sangria de 3 mm, linha de corte e margem de segurança">
+    <path d="M40 66h480v280H40z" fill="#e0086a"/><path d="M64 90h432v232H64z" fill="#0c0c0e"/>
+    <path d="M64 90h432v232H64z" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="9 7"/><path d="M92 118h376v176H92z" fill="none" stroke="#fdd017" stroke-width="2.500"/>
+    <use href="#mk" x="122" y="152" width="88" height="106"/><g fill="#fff"><path d="M238 168h180v20H238z"/><path d="M238 206h130v10H238zM238 228h154v10H238z" opacity=".6"/></g>
+    <g font-family="Montserrat,Arial" font-weight="700" font-size="17"><text x="40" y="24" fill="#0c0c0e">Sangria: 3 mm de fundo além do corte</text><path d="M52 32v46" stroke="#0c0c0e" stroke-width="2.500"/><text x="300" y="110" fill="#fff" font-size="15">Linha de corte</text><text x="106" y="284" fill="#fdd017" font-size="15">Textos e logo ficam dentro da margem</text></g>
+  </svg>
+  <div><h2>Já tem o arquivo pronto? Confira antes de mandar.</h2>
+    <dl><div><dt>PDF com fontes em curvas</dt><dd>Assim o texto não muda ao abrir em outro computador.</dd></div><div><dt>Imagens em 300 dpi</dt><dd>No tamanho final. Foto baixada de rede social costuma sair borrada.</dd></div><div><dt>Cores em CMYK</dt><dd>As cores da tela (RGB) são mais vivas que as da tinta.</dd></div></dl></div>
+</section>
+
+</div>
+
+</div>
+
+<div id="aba-est" hidden>
+<style>
+.abre{background:var(--k)}.abre h1{max-width:17ch}.abre>p{margin:18px 0 30px;font-size:17px;color:#dcdde1}
+.duvida{background:#fff;color:var(--k);position:relative}.duvida h2{margin-bottom:14px}.duvida details{border-bottom:1px solid #b5b8c0}.duvida summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0}.duvida details p{padding-bottom:18px}
+</style>
+<section class="band abre" id="estudantes">
+  <h1>Estudante, veja o que dá para fazer aqui</h1><p>Do trabalho impresso ao evento do curso. Toque em um item para girar, ver frente e verso e conhecer os materiais. <a href="#produtos">Ver todos os produtos da gráfica</a></p>
+  <div class="grade" id="grade-est"></div>
+</section>
+
+<style>
+.tcc{height:340vh;background:#f5cb39;color:var(--k)}
+.palco{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fala{position:absolute;left:max(5vw,16px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(33vw,430px)}
+.fala ol{list-style:none;margin:26px 0 0;padding:0;display:grid}.fala li{grid-area:1/1;opacity:0;transform:translateY(26px);transition:opacity .35s,transform .35s;pointer-events:none}.fala li.on{opacity:1;transform:none;pointer-events:auto}
+.fala li p{max-width:31ch;margin:8px 0 16px;font-weight:600}.fala h3{font-size:22px}.fala .btn{background:var(--k);color:#fff}.fala .btn:hover{background:#fff;color:var(--k)}
+.trilho{display:flex;gap:6px;margin-top:22px;max-width:320px}.trilho i{flex:1;height:6px;border-radius:3px;background:#0003;overflow:hidden}.trilho i::before{content:"";display:block;height:100%;background:var(--k);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.role{display:flex;align-items:center;gap:9px;margin-top:14px;font-weight:700;font-size:15px;transition:opacity .3s}.role svg{animation:desce .8s ease-in-out infinite alternate}@keyframes desce{to{transform:translateY(5px)}}
+@media(max-width:760px){.role{margin-top:8px}.palco canvas{height:calc(100% - 290px);-webkit-mask:linear-gradient(#000 92%,#0000);mask:linear-gradient(#000 92%,#0000)}.fala{top:auto;bottom:18px;transform:none;width:auto;right:16px}.fala ol{margin-top:14px}.trilho{margin-top:10px}.fala h2{font-size:26px}.fala h3{font-size:19px}.fala li p{font-size:15px;margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.tcc{height:auto}.palco{position:relative;top:0;height:auto;min-height:640px}.fala{position:relative;top:0;transform:none;padding-block:40px}.fala li{grid-area:auto;opacity:1;transform:none;pointer-events:auto}.trilho,.role{display:none}}
+</style>
+<section class="tcc" id="filme-tcc">
+  <div class="palco"><canvas id="filme" role="img" aria-label="Folhas de um TCC caem, a capa dura fecha e o livro entra em um kit com caneta e chocolate"></canvas>
+    <div class="fala"><h2>Seu TCC, da folha solta ao kit pronto</h2>
+      <ol id="falas"><li class="on"><h3>Você manda o PDF</h3><p>Já corrigido e paginado. Daqui saem as folhas impressas.</p></li>
+      <li><h3>A capa entra em cena</h3><p>Dura, com gravação no título e na lombada, ou mole, se a faculdade aceitar.</p></li>
+      <li><h3>O livro ganha uma casa</h3><p>Uma pasta rígida protege o trabalho até a banca e depois vira lembrança.</p></li>
+      <li><h3>Kit TCC completo</h3><p>Pasta, livro encadernado, caneta e um chocolate para comemorar.</p><button class="btn" type="button" data-ver="kit">Ver o kit em 360°</button></li></ol>
+      <div class="trilho" id="trilho"><i></i><i></i><i></i><i></i></div><p class="role" id="role"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v13M3.5 9.5 9 15l5.5-5.5"/></svg><span>Continue rolando para montar o kit</span></p></div>
+  </div>
+</section>
+
+<div class="pilha">
+<style>
+.enc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.enc h3{margin:16px 0 6px;font-size:20px}.enc p{font-size:15.5px}.enc div{display:flex;flex-direction:column;align-items:flex-start}.enc p{flex:1}
+.enc+p{margin-top:28px;font-weight:600;max-width:75ch}
+@media(max-width:960px){.enc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.enc{gap:24px 12px}}
+</style>
+<section class="band" style="background:#fff;color:var(--k)">
+  <div class="cab"><h2>Qual encadernação combina com o seu trabalho?</h2><p>TCC, monografia, dissertação, tese, relatório de estágio ou apostila.</p></div>
+  <div class="enc">
+    <div class="sobe"><img class="foto" src="img/dura.webp" width="720" height="600" alt="TCC em capa dura preta com letras douradas"><h3>Capa dura</h3><p>Costuma ser exigida na versão final. Título e lombada gravados, feita para durar na estante.</p><span class="duo"><button type="button" class="add" data-ver="dura">Ver em 360°</button><button type="button" class="add" data-kit="dura">Adicionar à lista</button></span></div>
+    <div class="sobe" style="--g:-3deg"><img class="foto" src="img/mola.webp" width="720" height="600" alt="TCC em capa mole com espiral preta"><h3>Capa mole com espiral</h3><p>A mola de plástico deixa abrir por completo. Prática para a banca ler e anotar.</p><span class="duo"><button type="button" class="add" data-ver="mola">Ver em 360°</button><button type="button" class="add" data-kit="mola">Adicionar à lista</button></span></div>
+    <div class="sobe"><img class="foto" src="img/wireo.webp" width="720" height="600" alt="Trabalho encadernado com wire-o metálico"><h3>Wire-o</h3><p>Garra dupla de metal, mais firme que a espiral. Vai bem com capa mole ou rígida.</p><span class="duo"><button type="button" class="add" data-ver="wireo">Ver em 360°</button><button type="button" class="add" data-kit="wireo">Adicionar à lista</button></span></div>
+    <div class="sobe" style="--g:-3deg"><img class="foto" src="img/broch.webp" width="720" height="600" alt="Trabalho em brochura com capa colorida"><h3>Brochura</h3><p>Capa mole colada na lombada, igual a livro de livraria. Leve e com capa colorida.</p><span class="duo"><button type="button" class="add" data-ver="broch">Ver em 360°</button><button type="button" class="add" data-kit="broch">Adicionar à lista</button></span></div>
+  </div>
+  <p>Antes de fechar, veja as regras da sua faculdade: cor da capa, texto da lombada e número de cópias mudam de um curso para outro.</p>
+</section>
+
+<style>
+.eve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(26px,5vw,68px);align-items:center;background:#211a4a}
+.eve ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}.eve li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center}.eve li img{width:132px;height:110px;object-fit:cover;object-position:50% 55%;border-radius:10px}
+.eve li p{font-size:15.5px;margin-top:4px;color:#dcdde1}.eve .add{min-height:36px}.eve .add:hover{color:var(--y)}
+@media(max-width:860px){.eve{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.eve li{grid-template-columns:96px minmax(0,1fr);gap:14px}.eve li img{width:96px;height:96px}}
+</style>
+<section class="band eve">
+  <img class="foto sobe" src="img/palestra.webp" width="840" height="960" alt="Banner de semana acadêmica ao lado de um púlpito com microfone">
+  <div><h2>Tem palestra, congresso ou semana acadêmica?</h2>
+    <ul>
+      <li><img src="img/palestra.webp" alt="" width="132" height="110"><div><h3>Banner de palestra</h3><p>Fica ao lado do palestrante, mostra o tema e serve de fundo para as fotos.</p><span class="duo"><button type="button" class="add" data-ver="palestra">Ver em 360°</button><button type="button" class="add" data-kit="palestra">Adicionar à lista</button></span></div></li>
+      <li><img src="img/acad.webp" alt="" width="132" height="110"><div><h3>Banner acadêmico</h3><p>Resume a pesquisa para congresso ou apresentação de TCC. O tamanho vem no edital, e 90 × 120 cm é comum.</p><span class="duo"><button type="button" class="add" data-ver="acad">Ver em 360°</button><button type="button" class="add" data-kit="acad">Adicionar à lista</button></span></div></li>
+      <li><img src="img/certificado.webp" alt="" width="132" height="110"><div><h3>Certificados</h3><p>Com o nome de cada participante e a carga horária.</p><span class="duo"><button type="button" class="add" data-ver="certificado">Ver em 360°</button><button type="button" class="add" data-kit="certificado">Adicionar à lista</button></span></div></li>
+      <li><img src="img/cracha.webp" alt="" width="132" height="110"><div><h3>Crachás</h3><p>Para palestrantes, equipe e público, com cordão.</p><span class="duo"><button type="button" class="add" data-ver="cracha">Ver em 360°</button><button type="button" class="add" data-kit="cracha">Adicionar à lista</button></span></div></li>
+    </ul></div>
+</section>
+
+</div>
+
+<section class="band duvida"><h2>Antes de mandar imprimir</h2>
+    <details><summary>Como mando meu TCC para imprimir?</summary><p>Envie o PDF final, já corrigido e paginado, com o tipo de encadernação, a cor da capa e o número de cópias. Se tiver páginas coloridas, diga quais.</p></details>
+    <details><summary>Qual encadernação a minha faculdade pede?</summary><p>Veja no manual do curso ou pergunte ao orientador. Cor da capa, texto da lombada e número de cópias mudam bastante.</p></details>
+    <details><summary>Qual é o tamanho do banner acadêmico?</summary><p>Está no edital do evento. Se o seu não disser, 90 × 120 cm é um tamanho comum.</p></details>
+</section>
+</div>
+
+<style>
+#orcamento{background:var(--k2);position:relative}
+.orc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.orc ul{list-style:none;margin:0 0 22px;padding:0}.orc li{display:grid;grid-template-columns:minmax(0,1fr) 132px 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #44464d;font-weight:600}
+.orc input,.orc textarea{width:100%;min-height:48px;padding:11px 13px;border:2px solid #65676f;border-radius:8px;background:var(--k);color:#fff;font:500 16px Montserrat,Arial,sans-serif}
+.orc textarea{min-height:104px;resize:vertical;display:block}.orc ::placeholder{color:#a5a7ae;opacity:1}
+.orc label{display:block;font-weight:600;margin-bottom:16px}.orc label input,.orc label textarea{margin-top:6px}
+.x{width:44px;height:44px;border:0;border-radius:8px;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}.x:hover{background:#44464d}
+.orc fieldset{border:0;margin:0 0 18px;padding:0}.orc legend{font-weight:600;padding:0;margin-bottom:8px}.op{display:flex;flex-wrap:wrap;gap:8px}
+.orc .op label{display:flex;align-items:center;gap:9px;margin:0;min-height:46px;padding:8px 16px;border:2px solid #65676f;border-radius:8px;cursor:pointer}.orc .op label:has(:checked){border-color:var(--y)}
+.orc .op input{width:18px;min-height:18px;height:18px;margin:0;accent-color:var(--y)}
+.vazio{padding:22px;border:2px dashed #65676f;border-radius:10px;margin-bottom:22px}
+.msg{background:#fff;color:var(--k);border-radius:14px 14px 14px 2px;padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;margin:12px 0 18px}
+.orc aside{position:sticky;top:90px}.orc aside .btn{width:100%;background:var(--y)}.orc aside .btn:hover{background:#fff}.orc aside small{display:block;margin-top:12px;font-size:14px;color:#c6c8ce}
+@media(max-width:780px){.orc{grid-template-columns:minmax(0,1fr)}.orc aside{position:static}}@media(max-width:420px){.orc li{grid-template-columns:minmax(0,1fr) 112px 44px}}
+</style>
+<section class="band" id="orcamento">
+  <div class="cab"><h2>Monte seu orçamento</h2><p>Preencha o que souber. O resto a gente acerta na conversa.</p></div>
+  <div class="orc">
+    <div>
+      <div class="vazio" id="vazio">Sua lista está vazia. <a href="#produtos">Escolha os produtos</a> ou descreva o pedido aqui embaixo.</div>
+      <ul id="lista"></ul>
+      <label>Seu nome<input id="nome" autocomplete="name"></label>
+      <fieldset><legend>Você já tem a arte?</legend><div class="op"><label><input type="radio" name="arte" id="arte-sim" value="Já tenho a arte pronta">Já tenho</label><label><input type="radio" name="arte" id="arte-nao" value="Preciso que criem a arte">Preciso criar</label></div></fieldset>
+      <label>Detalhes do pedido<textarea id="obs" placeholder="Tamanho, papel, cores, para quando precisa"></textarea></label>
+    </div>
+    <aside><b>Sua mensagem</b><div class="msg" id="msg"></div><a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5511997112838">Enviar pelo WhatsApp</a><small>O WhatsApp abre com a mensagem pronta. Você revisa e envia por lá.</small></aside>
+  </div>
+</section>
+
+<style>
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px}
+.passos i{display:block;height:12px;margin-bottom:20px}.passos h3,.passos p{padding-right:22px}.passos p{margin-top:8px;font-size:15.5px;color:#dcdde1}
+@media(max-width:780px){.passos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+.faq{margin-top:clamp(44px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+.faq details{border-bottom:1px solid #44464d}.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:16px 0}.faq details p{padding-bottom:18px;color:#dcdde1}
+@media(max-width:780px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <h2>Como funciona</h2>
+  <div class="passos"><div><i class="cor-c"></i><h3>Você pede</h3><p>Manda a lista pelo WhatsApp, com arquivo, foto ou rascunho.</p></div><div><i class="cor-m"></i><h3>A gente orça</h3><p>Responde com valor, prazo e sugestão de material.</p></div><div><i class="cor-y"></i><h3>Você aprova</h3><p>Confere a arte antes de ela ir para a impressão.</p></div><div><i class="cor-s"></i><h3>Fica pronto</h3><p>Você é avisado e retira na loja, na Vila Yolanda.</p></div></div>
+  <div class="faq"><h2>Dúvidas comuns</h2><div>
+    <details open><summary>Qual é o prazo?</summary><p>Depende do produto, da quantidade e do acabamento. O prazo vem junto com o orçamento. Se tiver data certa, avise no pedido.</p></details>
+    <details><summary>Não sei qual papel ou tamanho escolher. E agora?</summary><p>Conte para que vai usar. A gente sugere o material e o formato que combinam com o uso e com o que você quer gastar.</p></details>
+    <details><summary>Posso mandar a arte feita no Canva?</summary><p>Pode. Baixe em “PDF para impressão” e marque “marcas de corte e sangria” antes de enviar.</p></details>
+    <details><summary>Preciso de algo que não está no site.</summary><p>Descreva no campo de detalhes ou mande uma foto de referência pelo WhatsApp.</p></details>
+  </div></div>
+</section>
+</main>
+
+<style>
+.cont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.cont h3{margin-bottom:8px}.cont .big{font:400 clamp(22px,2.7vw,32px)/1.2 "Days One",sans-serif;margin-bottom:6px}.cont .acts{margin-top:20px}.cont .btn{background:var(--k);color:#fff}.cont .btn:hover{background:#fff;color:var(--k)}
+@media(max-width:680px){.cont{grid-template-columns:minmax(0,1fr)}}
+footer{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:36px!important}footer img{width:230px;height:auto}
+</style>
+<section class="band cont cor-s" id="contato">
+  <div><h3>WhatsApp</h3><p class="big">(11) 99711-2838</p><p>Orçamentos, dúvidas e envio de arquivos.</p><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5511997112838">Abrir conversa</a></div></div>
+  <div><h3>Loja</h3><p class="big">Rua General Nelson Braga Moreira,&nbsp;171</p><p>Vila Yolanda, Osasco, SP</p><div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+General+Nelson+Braga+Moreira%2C+171+-+Vila+Yolanda%2C+Osasco+-+SP">Como chegar</a></div></div>
+</section>
+<footer class="band"><img class="marca" src="logo.webp" width="1000" height="220" alt="Dimasgraf"><p>Sempre uma boa impressão.</p><p>© <span id="ano">2026</span> Dimasgraf. Imagens ilustrativas.</p></footer>
+
+<style>
+.ficha{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--k);overflow:hidden}
+.ficha[open]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.ficha::backdrop{background:#000c}
+.vit{position:relative;display:flex;flex-direction:column;background:radial-gradient(70% 60% at 50% 45%,#5a5d66,#1c1d22);color:#fff;height:100%}
+.vit>div:first-child{position:relative;flex:1;min-height:0}.vit canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:none;outline-offset:-4px}.vit canvas:active{cursor:grabbing}
+.vit img{position:absolute;inset:0;margin:auto;max-width:78%;max-height:78%;border-radius:12px;transition:opacity .4s}.vit img.some{opacity:0;pointer-events:none}
+.vit p{position:absolute;left:0;right:0;bottom:8px;margin:auto;text-align:center;font-weight:600;font-size:14.5px;max-width:none;pointer-events:none}
+.bts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 14px 16px}
+.bts.so{grid-template-columns:repeat(2,minmax(0,1fr))}.bts.so [data-v=verso],.bts.so [data-v=gira]{display:none}.bts button{min-height:46px;padding:6px 4px;border:2px solid #ffffff59;border-radius:8px;background:none;color:#fff;font:700 15px/1.15 Montserrat,Arial,sans-serif;cursor:pointer}.bts button:hover{border-color:#fff}.bts [aria-pressed=true]{background:#fff;color:var(--k);border-color:#fff}
+.det{overflow-y:auto;height:100%;padding:26px clamp(18px,3vw,44px) 30px;display:flex;flex-direction:column;gap:22px}
+.det :focus-visible,.ficha .fecha:focus-visible{outline-color:var(--m)}
+.cabf{display:flex;align-items:center;gap:8px}.cabf h2{flex:1;font-size:clamp(24px,2.6vw,34px)}.cabf button{width:46px;height:46px;flex:none;border:0;border-radius:8px;background:#ecedf0;color:var(--k);cursor:pointer;display:grid;place-items:center}.cabf button:hover{background:var(--y)}.cabf svg{width:20px;height:20px}
+.det h3{margin-bottom:10px}.det ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.det li{position:relative;padding-left:26px;line-height:1.45}.det li::before{content:"";position:absolute;left:0;top:.38em;width:12px;height:12px;border-radius:3px;background:var(--q)}
+.pap{display:flex!important;flex-wrap:wrap;gap:8px}.pap li{padding:7px 13px;border-radius:7px;background:#ecedf0;font-weight:600;font-size:15px}.pap li::before{display:none}
+.fin{display:flex;gap:8px}.fin button{min-height:44px;padding:6px 20px;border:2px solid #b5b8c0;border-radius:8px;background:none;color:inherit;font:700 15px Montserrat,Arial,sans-serif;cursor:pointer}.fin [aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.det>.btn{background:var(--k);color:#fff;flex:none}.det>.btn:hover{background:var(--m)}.det>.btn[aria-pressed=true]{background:var(--y);color:var(--k)}.det small{font-size:14px;color:#565963}
+@media(max-width:820px){.ficha[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:47% minmax(0,1fr)}.det{padding:18px 18px 26px;gap:18px}.bts{padding:8px 10px 10px;gap:6px}.bts button{font-size:13.5px;min-height:44px}.vit p{font-size:13px;bottom:2px}}
+</style>
+<dialog class="ficha" id="ficha" aria-labelledby="fnome">
+  <div class="vit"><div id="cena3d"><img id="ffoto" alt=""><p id="faviso">Abrindo em 3D…</p></div>
+    <div class="bts" id="bts"><button type="button" data-v="frente">Frente</button><button type="button" data-v="verso">Verso</button><button type="button" data-v="gira" aria-pressed="true">Girar 360°</button><button type="button" data-v="perto" aria-pressed="false">Ver de perto</button></div></div>
+  <div class="det" id="det">
+    <div class="cabf"><h2 id="fnome"></h2><button type="button" data-anda="-1" aria-label="Produto anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.500 4 6.500 10l6 6"/></svg></button><button type="button" data-anda="1" aria-label="Próximo produto"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 4l6 6-6 6"/></svg></button><button type="button" class="fecha" id="fecha" aria-label="Fechar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
+    <div id="finbox"><h3>Acabamento</h3><div class="fin" id="fin"><button type="button" data-fin="fosco">Fosco</button><button type="button" data-fin="brilho">Brilho</button></div></div>
+    <div><h3>Papéis e materiais mais usados</h3><ul class="pap" id="fpap"></ul></div>
+    <div style="--q:var(--c)"><h3>Para que serve</h3><ul id="fuso"></ul></div>
+    <div style="--q:var(--m)"><h3>Vantagens</h3><ul id="fvan"></ul></div>
+    <button type="button" class="btn" id="fadd"></button><small>Papel, tamanho e acabamento são confirmados no orçamento.</small>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 50 60"><path d="M10 0C24 5 31 13 31 20 31 32 8 32 0 60 5 38 11 24 10 0Z" fill="#12a5f0"/><path d="M31 18C37 23 40 27 40 31 38 42 12 40 0 60 8 34 30 34 31 18Z" fill="#e0086a"/><path d="M40 29 50 41C38 50 14 46 0 60 12 42 38 44 40 29Z" fill="#fdd017"/></symbol></svg>
+
+<script>
+{
+const FONE='5511997112838', $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// --- produtos: id (o mesmo nome da foto em img/), categoria, nome ---
+const PROD=[
+['cartao','pap','Cartão de visita'],['banner','div','Banner em lona'],
+['fachada','div','Fachada adesivada'],['panfleto','div','Panfleto e flyer'],['sacola','ade','Sacolas'],['adesivo','ade','Adesivos'],['folder','div','Folder dobrado'],
+['timbrado','pap','Papel timbrado'],['caixa','ade','Caixas'],['cardapio','div','Cardápio'],['calendario','bri','Calendário 2027'],
+['rotulo','ade','Rótulos'],['pasta','pap','Pasta personalizada'],['cartaz','div','Cartaz'],['tag','ade','Tags'],
+['wind','div','Wind banner'],['convite','bri','Convites'],['envelope','pap','Envelopes'],['caneta','bri','Canetas'],
+['caderno','pap','Cadernos e agendas'],['vitrine','ade','Adesivo de vitrine'],['bloco','pap','Blocos e talões'],['cracha','bri','Crachás'],
+['dura','fac','Trabalho em capa dura'],['mola','fac','Encadernação espiral'],['wireo','fac','Encadernação wire-o'],['broch','fac','Brochura'],
+['acad','fac','Banner acadêmico'],['palestra','fac','Banner de palestra'],['certificado','fac','Certificados'],['kit','fac','Kit TCC']
+];
+const CAT=[['','Todos'],['pap','Papelaria'],['div','Divulgação'],['ade','Adesivos e embalagens'],['bri','Brindes e festas']];
+
+// --- ficha: id:[papéis e materiais, para que serve, vantagens, tem fosco/brilho?] ---
+const INFO={
+cartao:[['Couchê 250 g','Couchê 300 g','Reciclado 240 g'],['Entregar em reunião, feira ou balcão','Cartão fidelidade ou de agendamento','Agradecimento dentro da embalagem'],['Cabe na carteira e fica com o cliente','O verso ganha QR code, horário ou carimbo','É barato e passa profissionalismo'],1],
+panfleto:[['Couchê 90 g','Couchê 115 g','Offset 90 g'],['Divulgar promoção ou inauguração','Distribuir na rua, em caixa de correio e no balcão','Ir junto com o pedido do delivery'],['Alcança muita gente no seu bairro','Quanto maior a tiragem, menor o preço por unidade','Frente chama, verso explica'],1],
+timbrado:[['Offset 75 g','Offset 90 g','Offset 120 g'],['Contratos, propostas e orçamentos','Recibos, laudos e declarações','Cartas para clientes e fornecedores'],['Todo documento sai com a sua marca','Aceita caneta, carimbo e impressora comum','Combina com envelope e pasta'],0],
+folder:[['Couchê 115 g','Couchê 150 g','Couchê 170 g'],['Apresentar a empresa e os serviços','Tabela de preços e catálogo curto','Programação de evento ou curso'],['Seis faces em uma folha só','Organiza a informação em partes','Dobrado, cabe no bolso ou na bolsa'],1],
+cardapio:[['Couchê 300 g laminado','PVC','Sintético resistente à água'],['Mesa de restaurante, bar e café','Balcão e vitrine de delivery','Tabela de serviços de salão ou clínica'],['Laminado, limpa com um pano','Foto e destaque ajudam a vender o prato certo','Capa e verso também trabalham para você'],1],
+pasta:[['Couchê 250 g','Couchê 300 g','Triplex 300 g'],['Entregar propostas e contratos','Material de curso, evento ou matrícula','Kit de boas-vindas'],['Junta tudo em uma peça só','A bolsa interna segura folhas e cartão','Causa boa impressão antes da leitura'],1],
+caixa:[['Triplex 300 g','Kraft','Papelão ondulado'],['Doces, presentes e lembranças','Envio de produto vendido on-line','Kit para cliente ou funcionário'],['Protege o produto no caminho','Abrir vira parte da experiência','Sua marca em todos os lados'],1],
+sacola:[['Offset 120 g','Kraft','Couchê 150 g laminado'],['Loja de roupa, presente e cosmético','Feiras e eventos','Entrega de brindes'],['O cliente anda pela rua mostrando sua marca','É reutilizada várias vezes','Valoriza o que vai dentro'],1],
+rotulo:[['Papel adesivo couchê','Vinil branco','Vinil transparente'],['Potes, garrafas e frascos','Doces, molhos, mel e cosméticos','Velas e produtos artesanais'],['Vinil resiste à umidade e à geladeira','Deixa o produto pronto para a prateleira','Traz validade, ingredientes e contato'],1],
+adesivo:[['Papel adesivo','Vinil','Vinil transparente'],['Fechar embalagem e sacola','Notebook, capacete e carro, no vinil','Identificar material escolar'],['Corte no formato do desenho','Transforma embalagem simples em personalizada','As pessoas gostam de colar e mostrar'],1],
+tag:[['Couchê 300 g','Kraft 300 g','Reciclado 240 g'],['Roupas, bolsas e bijuterias','Artesanato e presentes','Cartão de agradecimento com fio'],['Traz preço, tamanho e cuidados com a peça','Dá cara de marca ao produto','Frente com logo, verso com informação'],1],
+vitrine:[['Vinil brilho ou fosco','Vinil perfurado','Vinil de recorte'],['Logo e horário na porta','Promoção de temporada na vitrine','Privacidade em sala e consultório'],['Usa um espaço que você já tem','Sai na troca de campanha','O perfurado mostra a arte por fora e deixa ver a rua por dentro'],0],
+fachada:[['Vinil adesivo','Lona impressa','Vinil de recorte'],['Identificar a loja para quem passa','Renovar a fachada sem obra','Adesivar letreiro, vidro e porta juntos'],['Quem passa na rua sabe o que você vende','Fica pronta muito mais rápido que uma reforma','Letreiro, vitrine e porta falam a mesma língua'],0],
+banner:[['Lona 280 g','Lona 440 g','Tecido'],['Promoção e inauguração','Feira, igreja, escola e festa','Fundo para foto'],['Leve, enrola e vai no carro','Fica em pé ou pendurado em minutos','Dá para usar muitas vezes'],0],
+acad:[['Lona 280 g','Lona 440 g','Tecido'],['Congresso e semana científica','Apresentação de TCC','Feira de profissões e extensão'],['Resume meses de pesquisa em uma visita','Tecido dobra na mala e não marca tanto','Vai com bastão e corda para pendurar'],0],
+palestra:[['Lona 440 g','Lona fosca','Tecido'],['Ao lado do palestrante, com tema e nome','Entrada do auditório, com programação','Fundo para as fotos do evento'],['O evento aparece em toda foto publicada','Lona fosca reflete menos o flash','Sem data na arte, serve para o próximo ano'],0],
+wind:[['Tecido para bandeira','Haste flexível','Base de chão ou de encher'],['Calçada em frente à loja','Feiras e eventos ao ar livre','Postos, imobiliárias e academias'],['O movimento com o vento chama o olhar','É visto de longe e por cima dos carros','Monta sem ferramenta'],0],
+cartaz:[['Couchê 150 g','Couchê 170 g','Offset 120 g'],['Divulgar show, curso ou campanha','Decorar loja, quarto ou escritório','Avisos em condomínio e escola'],['Grande e direto, lido em segundos','Fácil de trocar','Fica ótimo com moldura'],1],
+calendario:[['Miolo couchê 150 g','Base em triplex','Wire-o'],['Brinde de fim de ano','Mesa de cliente e fornecedor','Datas da escola ou da igreja'],['Sua marca na mesa o ano inteiro','Cada mês pode ter uma foto ou oferta','Útil, então ninguém joga fora'],1],
+caderno:[['Miolo offset 75 g ou 90 g','Capa dura','Capa em couchê 300 g'],['Volta às aulas','Brinde para equipe e cliente','Material de curso e evento'],['Capa com a sua arte, foto ou nome','Wire-o abre por completo','Miolo pautado, liso, pontilhado ou agenda'],1],
+bloco:[['Offset 75 g','Autocopiativo em 2 ou 3 vias','Base em papelão'],['Pedidos, recibos e ordens de serviço','Receituário e orçamento','Bloco de anotação como brinde'],['Numerado, ajuda no controle','Autocopiativo gera a segunda via na hora','Folha destaca fácil'],0],
+caneta:[['Plástico','Metal','Gravação ou impressão de 1 cor'],['Brinde de balcão e recepção','Kit de evento e de boas-vindas','Presente para cliente, na versão de metal'],['Passa de mão em mão com a sua marca','Todo mundo usa','Combina com bloco e caderno'],0],
+cracha:[['PVC','Couchê 300 g laminado','Cordão personalizado'],['Equipe e visitantes','Congresso, palestra e feira','Escola e curso'],['Todos sabem com quem falar','Verso com programação ou contato','PVC aguenta o uso diário'],1],
+convite:[['Couchê fosco 250 g','Papel perolado','Reciclado 240 g'],['Casamento, 15 anos e batizado','Aniversário infantil','Inauguração e formatura'],['O convidado guarda de lembrança','Envelope na cor da festa','Fica lindo com dourado'],1],
+envelope:[['Offset 90 g','Offset 120 g','Kraft'],['Correspondência e contratos','Entrega de exames e documentos','Convites e vales-presente'],['A marca aparece antes de abrir','Protege e organiza','Vários tamanhos, do ofício ao saco A4'],0],
+dura:[['Miolo sulfite 75 g ou 90 g','Capa rígida em percalux','Gravação dourada ou prateada'],['Versão final do TCC, dissertação e tese','Cópia para a biblioteca e para a família','Atas e livros de registro'],['Protege o trabalho por muitos anos','Lombada com nome fica visível na estante','Tem a cara de conquista que o momento pede'],0],
+mola:[['Miolo sulfite 75 g','Capa em PVC transparente','Espiral plástica'],['Cópias para a banca','Apostila e relatório de estágio','Rascunho para o orientador corrigir'],['Abre por completo e fica plano','É a opção mais econômica','Fácil de refazer se mudar uma página'],0],
+wireo:[['Miolo sulfite 90 g','Capa em couchê 300 g','Garra dupla de metal'],['Portfólio e projeto','Relatório e apresentação','Manual e material de curso'],['Mais firme que a espiral','Abre por completo e vira a capa para trás','Capa colorida com a sua arte'],1],
+broch:[['Miolo offset 75 g ou pólen','Capa em couchê 250 g','Cola na lombada'],['Livro próprio, poesia e memória','TCC em formato de livro','Catálogo com muitas páginas'],['Parece livro de livraria','Lombada impressa com título','Leve para carregar e presentear'],1],
+certificado:[['Couchê fosco 170 g','Offset 180 g','Papel perolado'],['Curso, palestra e semana acadêmica','Escola, esporte e igreja','Reconhecimento de funcionário'],['Cada um sai com o nome certo','Vai direto para a moldura','Valoriza quem participou'],0],
+kit:[['Pasta rígida','Livro em capa dura','Caneta','Chocolate com rótulo próprio'],['Entregar o TCC à banca ou à família','Presentear quem está se formando','Agradecer ao orientador'],['Tudo pronto em um pedido só','Protege o livro e vira lembrança','Dá para pôr nome, curso e ano'],0]
+};
+const KITS=[
+['Restaurante e delivery','cardapio,panfleto,adesivo,sacola'],['Loja e comércio','fachada,vitrine,sacola,cartao'],['Salão e estética','cartao,banner,rotulo,cartaz'],
+['Eventos e festas','convite,adesivo,tag,wind'],['Escola e curso','caderno,folder,cracha,certificado'],['Escritório e serviços','cartao,timbrado,pasta,envelope']];
+const nome=Object.fromEntries(PROD.map(p=>[p[0],p[2]]));
+
+// --- estado do orçamento, guardado só no navegador do visitante ---
+let st={itens:{},fin:{},nome:'',obs:'',arte:''}, cat='';
+try{const v=JSON.parse(localStorage.getItem('dimasgraf-orc'));if(v&&v.itens)st={...st,...v}}catch(e){}
+for(const id in st.itens)if(!nome[id])delete st.itens[id];
+const guarda=()=>{try{localStorage.setItem('dimasgraf-orc',JSON.stringify(st))}catch(e){}};
+
+function vitrine(){
+  $('chips').innerHTML=CAT.map(([id,n])=>`<button type="button" data-cat="${id}" aria-pressed="${id==cat}">${n}</button>`).join('');
+  const cartao=([id,,n],i)=>`<div class="item sobe" style="--g:${i%2?-3:3}deg"><button type="button" class="ver" data-ver="${id}"><i><img src="img/${id}.webp" width="720" height="600" alt="" loading="lazy"></i><b>${n}</b><span>Frente, verso e detalhes</span></button><button type="button" class="mais" data-id="${id}">Adicionar</button></div>`;
+  $('grade').innerHTML=PROD.filter(p=>cat?p[1]==cat:p[1]!='fac').map(cartao).join('')+(cat?'':`<a class="item estu sobe" href="#estudantes"><b>É estudante?</b><span>Encadernação, banner acadêmico, certificados e kit ficam em uma aba só para você.</span><u>Abrir a aba Estudantes</u></a>`);
+  if(!$('grade-est').innerHTML)$('grade-est').innerHTML=PROD.filter(p=>p[1]=='fac').map(cartao).join('');
+  marca();
+}
+function marca(){
+  document.querySelectorAll('[data-id]').forEach(b=>{const on=b.dataset.id in st.itens;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Tirar da lista: ':'Adicionar: ')+nome[b.dataset.id]);b.textContent=on?'Na lista':b.id?'Adicionar ao orçamento':'Adicionar'});
+  document.querySelectorAll('[data-kit]').forEach(b=>{const ok=b.dataset.kit.split(',').every(i=>i in st.itens);b.dataset.t??=b.textContent;b.textContent=ok?'Na sua lista':b.dataset.t});
+}
+function lista(){
+  const ids=Object.keys(st.itens);
+  $('vazio').hidden=ids.length>0;$('conta').textContent=ids.length?` (${ids.length})`:'';if(ids.length)$('conta').style.marginLeft='5px';
+  $('lista').innerHTML=ids.map(i=>`<li><span>${nome[i]}</span><input id="q-${i}" data-q="${i}" inputmode="numeric" placeholder="Quant." aria-label="Quantidade de ${nome[i]}"><button type="button" class="x" data-tira="${i}" aria-label="Tirar ${nome[i]}">×</button></li>`).join('');
+  ids.forEach(i=>$('q-'+i).value=st.itens[i]);
+}
+function mensagem(){
+  const ids=Object.keys(st.itens);
+  let t='Olá, Dimasgraf!'+(st.nome.trim()?` Aqui é ${st.nome.trim()}.`:'')+' Gostaria de um orçamento'+(ids.length?':\n':'.');
+  ids.forEach(i=>t+=`\n• ${nome[i]}${st.fin[i]?` (${st.fin[i]=='fosco'?'acabamento fosco':'com brilho'})`:''}: ${st.itens[i].trim()||'quantidade a combinar'}`);
+  if(st.arte)t+=`\n\n${st.arte}.`;
+  if(st.obs.trim())t+=`\n\nDetalhes: ${st.obs.trim()}`;
+  $('msg').textContent=t;$('enviar').href=`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;guarda();
+}
+const tudo=()=>{marca();lista();mensagem()};
+
+// a foto do produto voa até o botão Orçamento
+function voa(img){
+  if(calmo||!img||!img.animate)return;
+  const a=img.getBoundingClientRect(),b=$('conta').parentNode.getBoundingClientRect(),c=img.cloneNode();
+  c.style.cssText=`position:fixed;z-index:20;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;border-radius:12px;pointer-events:none;object-fit:cover`;
+  document.body.append(c);
+  c.animate([{},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.08) rotate(20deg)`,opacity:.6}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>c.remove();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cat],[data-id],[data-kit],[data-tira],[data-ver]');if(!b)return;const d=b.dataset;
+  if(d.ver){abre(d.ver);return}
+  if('cat' in d){cat=d.cat;vitrine();if(b.closest('#chips'))$('chips').querySelector('[aria-pressed=true]').focus()}
+  else if(d.id){if(d.id in st.itens)delete st.itens[d.id];else{st.itens[d.id]='';voa(b.id?null:b.parentNode.querySelector('img'))}tudo()}
+  else if(d.kit){d.kit.split(',').forEach(i=>st.itens[i]??='');voa(b.closest('li,div')?.querySelector('img'));tudo()}
+  else{delete st.itens[d.tira];tudo()}
+});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.q)st.itens[t.dataset.q]=t.value;else if(t.name=='arte')st.arte=t.value;else if(t.id=='nome'||t.id=='obs')st[t.id]=t.value;
+  mensagem()});
+
+$('neg').innerHTML=KITS.map(([n,k])=>{const l=k.split(',').map(i=>nome[i].toLowerCase());return`<div><h3>${n}</h3><p>${(s=>s[0].toUpperCase()+s.slice(1))(l.slice(0,-1).join(', ')+' e '+l.at(-1))}</p><button type="button" data-kit="${k}">Adicionar à lista</button></div>`}).join('');
+$('nome').value=st.nome;$('obs').value=st.obs;document.querySelectorAll('[name=arte]').forEach(r=>r.checked=r.value==st.arte);
+$('ano').textContent=new Date().getFullYear();
+vitrine();tudo();
+
+$('compara').addEventListener('input',e=>$('comp').style.setProperty('--x',e.target.value+'%'));
+
+// --- logo: 60 quadros. 0 a 27 imprime as folhas, 27 é o logo, 27 a 59 abre o leque ---
+{
+  const Q=60,LOGO=27,cx=$('peca').getContext('2d'),cx0=$('gira'),L=[];
+  let a=0,meta=LOGO,solto=true,x0=0,m0=0,visto=false,ult=null,t0=0,volta;
+  const lim=v=>Math.max(0,Math.min(Q-1,v));
+  function desenha(){
+    const k=Math.round(a);let d=0;while(d<Q&&!(L[k-d]?.naturalWidth||L[k+d]?.naturalWidth))d++;
+    const f=L[k-d]?.naturalWidth?L[k-d]:L[k+d];if(!f||ult===f)return;ult=f;
+    cx.clearRect(0,0,1000,640);cx.drawImage(f,0,0,1000,640);cx0.setAttribute('aria-valuenow',Math.round(k/(Q-1)*100));
+  }
+  function anima(t){
+    if(!visto)return;
+    if(solto){const s=(t-t0)/1000;meta=s<1.9?LOGO*Math.min(1,s/1.6):LOGO+(Q-1-LOGO)*(.5-.5*Math.cos((s-1.9)/1.5))}
+    a+=(meta-a)*(solto?.2:.16);desenha();requestAnimationFrame(anima);
+  }
+  // depois de mexer, volta a abrir e fechar a partir de onde parou
+  const mexe=()=>{solto=false;clearTimeout(volta);volta=setTimeout(()=>{const v=Math.max(0,Math.min(1,(a-LOGO)/(Q-1-LOGO)));t0=performance.now()-1000*(1.9+1.5*Math.acos(1-2*v));solto=!calmo},2200)};
+  cx0.addEventListener('pointerdown',e=>{x0=e.clientX;m0=meta=a;cx0.setPointerCapture(e.pointerId);mexe()});
+  cx0.addEventListener('pointermove',e=>{
+    if(cx0.hasPointerCapture(e.pointerId)){meta=lim(m0-(e.clientX-x0)/cx0.clientWidth*90);mexe()}   // para a esquerda abre
+    else if(e.pointerType=='mouse'){const b=cx0.getBoundingClientRect();meta=lim(LOGO+(Q-1-LOGO)*(1-(e.clientX-b.left)/b.width));mexe()}
+  });
+  cx0.addEventListener('keydown',e=>{const d={ArrowLeft:5,ArrowRight:-5}[e.key];if(d){e.preventDefault();meta=lim(meta+d);mexe()}});
+  const f0=new Image();f0.onload=()=>{if(!ult)cx.drawImage(f0,0,0,1000,640)};f0.src='img/logo3d.webp';
+  const vai=()=>quadros('leque').then(l=>Promise.all(l.map((src,i)=>{const f=new Image();f.src=src;L[i]=f;return f.decode().catch(()=>{})}))).then(()=>{
+    if(calmo){a=meta=LOGO;solto=false;desenha();visto=true;requestAnimationFrame(anima);return}
+    const vigia=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!visto){visto=true;t0=performance.now()-(ult?1900:0);requestAnimationFrame(anima)}visto=v});vigia.observe(cx0);
+  }).catch(()=>{});
+  if(document.readyState=='complete')vai();else addEventListener('load',vai);
+}
+
+// --- visualizador 3D: carrega só quando alguém abre um produto ---
+let T3=null,peca=null,atual='',modo='gira';
+const modelos={};
+async function liga3d(){
+  const [T,{OrbitControls},{GLTFLoader},{RoomEnvironment}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/environments/RoomEnvironment.js')]);
+  const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.toneMapping=T.NeutralToneMapping;rd.toneMappingExposure=1.05;
+  const cena=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.05,60),pm=new T.PMREMGenerator(rd);cena.environment=pm.fromScene(new RoomEnvironment(),.04).texture;cena.environmentIntensity=.75;
+  const luz=new T.DirectionalLight(0xffffff,1.5);luz.position.set(-3,4,5);const luz2=new T.DirectionalLight(0xffffff,1.9);luz2.position.set(3,3,-5);cena.add(luz,luz2);
+  const oc=new OrbitControls(cam,rd.domElement);oc.enableDamping=true;oc.enablePan=false;oc.minDistance=1.1;oc.maxDistance=6;oc.autoRotateSpeed=2.4;
+  rd.domElement.setAttribute('aria-label','Modelo 3D. Arraste para girar, role para aproximar.');rd.domElement.setAttribute('role','img');
+  $('cena3d').prepend(rd.domElement);
+  const ld=new GLTFLoader();ld.register(ps=>{ps.textureLoader=new T.TextureLoader(ps.options.manager);return{name:'img'}}); // imagens via <img>
+  const t3={T,rd,cena,cam,oc,ld,ir:null};
+  const cabe=()=>{const e=$('cena3d'),w=e.clientWidth,h=e.clientHeight;if(!w)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const oro=new ResizeObserver(cabe);oro.observe($('cena3d'));cabe();
+  oc.addEventListener('start',()=>{t3.ir=null;modoVer('livre')});
+  rd.setAnimationLoop(()=>{
+    if(!$('ficha').open)return;
+    if(t3.ir){const g=t3.ir,p=new T.Spherical().setFromVector3(cam.position);let da=((g.a-p.theta+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+      p.theta+=da*.12;p.phi+=(g.p-p.phi)*.12;p.radius+=(g.d-p.radius)*.12;cam.position.setFromSpherical(p);if(Math.abs(da)+Math.abs(g.d-p.radius)+Math.abs(g.p-p.phi)<.004)t3.ir=null}
+    oc.update();rd.render(cena,cam)});
+  return t3;
+}
+const alto=v=>atual=='kit'?.95:atual=='caixa'?1.12:v; // kit e caixa são vistos de cima
+function longe(){const c=T3.cam,t=Math.tan(c.fov*Math.PI/360);const v=peca.userData.v;const h=Math.hypot(v.x,v.z);return Math.max(v.y/2/t,h/2/t/c.aspect)*1.14+h*.36}
+function modoVer(m){
+  if(m=='perto'){const on=$('bts').querySelector('[data-v=perto]').getAttribute('aria-pressed')!='true';$('bts').querySelector('[data-v=perto]').setAttribute('aria-pressed',on);
+    if(T3&&peca){const s=new T3.T.Spherical().setFromVector3(T3.cam.position);T3.ir={a:s.theta,p:s.phi,d:longe()*(on?.5:1)}}return}
+  modo=m;$('bts').querySelectorAll('[data-v]').forEach(b=>{if(b.dataset.v!='perto')b.setAttribute('aria-pressed',b.dataset.v==m)});
+  if(!T3||!peca)return;
+  T3.oc.autoRotate=m=='gira'&&!calmo&&atual!='fachada';
+  if(m=='frente'||m=='verso'){$('bts').querySelector('[data-v=perto]').setAttribute('aria-pressed',false);T3.ir={a:m=='frente'?0:Math.PI,p:alto(1.5),d:longe()}}
+}
+function acaba(){
+  const id=atual,f=st.fin[id];$('fin').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fin==f));
+  if(peca)peca.traverse(o=>{const m=o.material;if(!m||!m.map)return;m.userData.r??=m.roughness;m.roughness=f=='fosco'?.85:f=='brilho'?.08:m.userData.r;if('clearcoat' in m)m.clearcoat=f=='brilho'?1:0});
+}
+async function abre(id){
+  if(!INFO[id])return;atual=id;const [pa,us,va,fin]=INFO[id],li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  $('fnome').textContent=nome[id];$('fpap').innerHTML=li(pa);$('fuso').innerHTML=li(us);$('fvan').innerHTML=li(va);$('finbox').hidden=!fin;$('bts').classList.toggle('so',id=='fachada');
+  $('fadd').dataset.id=id;$('ffoto').src=`img/${id}.webp`;$('ffoto').alt=nome[id];$('ffoto').classList.remove('some');$('faviso').textContent='Abrindo em 3D…';$('det').scrollTop=0;
+  if(!$('ficha').open){$('ficha').showModal();document.documentElement.style.overflow='hidden'}
+  if(T3&&peca){T3.cena.remove(peca)}peca=null;marca();acaba();modoVer('gira');
+  try{
+    T3=await (liga3d.p??=liga3d());
+    const g=modelos[id]??=await fetch(`3d/${id}.glb`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>T3.ld.parseAsync(b,'')).then(x=>x.scene);
+    if(atual!=id)return;
+    if(!g.userData.v){const T=T3.T,b=new T.Box3().setFromObject(g),v=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),k=1.6/Math.max(v.x,v.y,v.z),e=new T.Group();
+      g.position.sub(c);e.add(g);e.scale.setScalar(k);e.userData.v=v.multiplyScalar(k);e.traverse(o=>{if(o.material?.map)o.material.map.anisotropy=8});modelos[id]=e;peca=e}else peca=g;
+    T3.cena.add(peca);T3.ir=null;T3.cam.position.setFromSphericalCoords(longe(),alto(1.36),-.55);const fa=id=='fachada';T3.oc.minAzimuthAngle=fa?-1.1:-Infinity;T3.oc.maxAzimuthAngle=fa?1.1:Infinity;T3.oc.target.set(0,0,0);
+    $('ffoto').classList.add('some');$('faviso').textContent='Arraste para girar';acaba();modoVer(calmo?'frente':'gira');
+  }catch(e){liga3d.p=T3?liga3d.p:undefined;if(atual==id)$('faviso').textContent='O 3D não abriu aqui. Esta é a foto do produto.'}
+}
+$('bts').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)modoVer(v)});
+$('fin').addEventListener('click',e=>{const f=e.target.dataset.fin;if(!f)return;if(st.fin[atual]==f)delete st.fin[atual];else st.fin[atual]=f;acaba();mensagem()});
+$('det').addEventListener('click',e=>{const b=e.target.closest('[data-anda]');if(!b)return;const f=INFO[atual]&&PROD.find(p=>p[0]==atual)[1]=='fac',l=PROD.filter(p=>(p[1]=='fac')==f),k=l.findIndex(p=>p[0]==atual);abre(l[(k+ +b.dataset.anda+l.length)%l.length][0])});
+$('fecha').addEventListener('click',()=>$('ficha').close());
+$('ficha').addEventListener('close',()=>{document.documentElement.style.overflow=''});
+
+// --- quadros das animações: cada .json é uma lista de fotos ---
+const quadros=n=>fetch(`giro/${n}.json`).then(r=>r.json()).then(l=>l.map(b=>'data:image/webp;base64,'+b));
+
+// --- folhas empilhadas: seção mais alta que a tela só gruda quando chega ao fim ---
+const pilha=[...document.querySelectorAll('.pilha>section')];
+const mede=()=>pilha.forEach(s=>s.style.setProperty('--t',Math.min(68,innerHeight-s.offsetHeight)+'px'));
+const olho=new ResizeObserver(mede);pilha.forEach(s=>olho.observe(s));addEventListener('resize',mede);
+
+// --- filme do TCC: a rolagem escolhe o quadro ---
+const N=72,tela=$('filme'),x=tela.getContext('2d'),sec=$('filme-tcc'),q=[],lis=[...$('falas').children],tr=[...$('trilho').children];
+let alvo=0,pos=0,feito=-1,anda=false;
+function pinta(){
+  let k=Math.round(pos*(N-1)),d=0;
+  while(d<N&&!(q[k-d]?.naturalWidth||q[k+d]?.naturalWidth))d++;
+  const im=q[k-d]?.naturalWidth?q[k-d]:q[k+d];if(!im||im===feito)return;feito=im;
+  const w=tela.width,h=tela.height,e=Math.max(w/im.naturalWidth,h/im.naturalHeight),fx=w/h<1.2?.8:.6;
+  x.drawImage(im,(w-im.naturalWidth*e)*fx,(h-im.naturalHeight*e)*.5,im.naturalWidth*e,im.naturalHeight*e);
+}
+function tamanho(){if(!tela.clientWidth)return;const d=Math.min(devicePixelRatio||1,2);tela.width=tela.clientWidth*d;tela.height=tela.clientHeight*d;feito=-1;pinta()}
+function passo(){
+  pos+=(alvo-pos)*.22;if(Math.abs(alvo-pos)<.002)pos=alvo;
+  pinta();const f=pos<.33?0:pos<.55?1:pos<.78?2:3,lim=[0,.33,.55,.78,1];
+  lis.forEach((l,i)=>l.classList.toggle('on',i==f));tr.forEach((t,i)=>t.style.setProperty('--p',Math.max(0,Math.min(1,(pos-lim[i])/(lim[i+1]-lim[i])))));
+  $('role').style.opacity=pos>.93?0:1;
+  if(pos!=alvo)requestAnimationFrame(passo);else anda=false;
+}
+function rola(){
+  const b=sec.getBoundingClientRect();alvo=Math.max(0,Math.min(1,(68-b.top)/(b.height-innerHeight+68)*1.06));
+  if(!anda&&pos!=alvo){anda=true;requestAnimationFrame(passo)}
+}
+const pega=(i,src)=>{const m=new Image();m.onload=()=>{if(i==Math.round(pos*(N-1))||!q[0]?.naturalWidth){feito=-1;pinta()}};m.src=src;q[i]=m};
+const enche=()=>quadros('tcc').then(l=>{if(calmo)pega(N-1,l[N-1]);else l.forEach((x,i)=>i&&pega(i,x))}).catch(()=>{});
+if(calmo)pos=alvo=1;
+pega(0,'img/tcc.webp');
+let cheio=false;
+if(!calmo){addEventListener('scroll',rola,{passive:true});rola();
+}
+const olho2=new ResizeObserver(tamanho);olho2.observe(tela);
+
+// --- abas: #estudantes mostra a aba de estudantes, o resto mostra o início ---
+function aba(e){
+  let h=location.hash.slice(1);if(h=='faculdade')h='estudantes';
+  const alvo=h&&$(h),est=alvo?($('aba-est').contains(alvo)||(!$('aba-ini').contains(alvo)&&h!='topo'&&!$('aba-est').hidden)):false;
+  const mudou=$('aba-est').hidden==est;
+  $('aba-est').hidden=!est;$('aba-ini').hidden=est;document.body.classList.toggle('est',est);
+  if(est&&!cheio){cheio=true;enche()}
+  mede();
+  if(mudou||h=='estudantes')(alvo&&h!='estudantes'&&h!='topo'?alvo.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'}));
+}
+addEventListener('hashchange',aba);aba();
+// tocar de novo no mesmo link também funciona
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.hash==location.hash)aba()});
+}
+</script>
+</body></html>
