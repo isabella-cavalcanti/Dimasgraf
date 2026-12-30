@@ -471,9 +471,9 @@ vitrine();tudo();
 
 $('compara').addEventListener('input',e=>$('comp').style.setProperty('--x',e.target.value+'%'));
 
-// --- logo: 60 quadros. 0 a 27 imprime as folhas, 27 é o logo, 27 a 59 abre o leque ---
+// --- logo: 49 quadros. 0 a 27 imprime as folhas, 27 é o logo, 27 a 48 abre o leque ---
 {
-  const Q=60,LOGO=27,cx=$('peca').getContext('2d'),cx0=$('gira'),L=[];
+  const Q=49,LOGO=27,cx=$('peca').getContext('2d'),cx0=$('gira'),L=[];
   let a=0,meta=LOGO,solto=true,x0=0,m0=0,visto=false,ult=null,t0=0,volta;
   const lim=v=>Math.max(0,Math.min(Q-1,v));
   function desenha(){
